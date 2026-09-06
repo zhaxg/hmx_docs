@@ -1,0 +1,31 @@
+/* 打印 PDF 时隐藏导航/侧边栏/大纲/页脚等站点 chrome */
+@media print {
+  .VPNav,
+  .VPSidebar,
+  .VPDocAside,
+  .VPFooter,
+  .VPLocalNav,
+  .VPSkipLink,
+  .VPLastUpdated,
+  .DocBadge,
+  .pager-nav,
+  .VPDocFooter {
+    display: none !important;
+  }
+  .Layout {
+    padding: 0 !important;
+  }
+  .VPContent,
+  .VPDoc {
+    padding: 0 !important;
+  }
+  .VPDoc .container,
+  .VPDoc .content,
+  .VPDoc .main {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  .vp-doc img {
+    max-width: 100% !important;
+  }
+}
