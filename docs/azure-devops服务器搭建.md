@@ -14,7 +14,7 @@ https://learn.microsoft.com/zh-cn/azure/devops/server/download/azuredevopsserver
 
 都是傻瓜式的安装，如下图：
 
-<img src="./assets/media/azure-devops-install-1.png" alt="" style="width:75%">
+<img src="./assets/media/azure-devops-install-1.webp" alt="" style="width:75%">
 
 等待安装完毕后，重启系统。
 

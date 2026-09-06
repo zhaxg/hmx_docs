@@ -1106,7 +1106,7 @@ D:\mes-apps\api 目录；
 
 用这个工具就行了，具体的教程可以在网络上寻找。
 
-<img src="./assets/media/backend-dev-publish-deploy-8.png" alt="" style="width:55%">
+<img src="./assets/media/backend-dev-publish-deploy-8.webp" alt="" style="width:55%">
 
 继续，我们不可能每次发布都这么手工操作一遍，所以需要devops持续拉取代码自动生成自动发布；
 

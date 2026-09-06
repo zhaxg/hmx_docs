@@ -7,7 +7,7 @@
 
 参考下面的项目文件结构：
 
-<img src="./assets/media/winform-dev-new-page-1.png" alt="" style="width:45%">
+<img src="./assets/media/winform-dev-new-page-1.webp" alt="" style="width:45%">
 
 画面你可以安装dx控件的使用说明自己设计：
 
@@ -252,7 +252,7 @@ namespace DDH.TQMES.Winform.SIM.Forms
 
 ![](./assets/media/winform-dev-menu-permission-3.webp)
 
-<img src="./assets/media/winform-dev-menu-permission-4.png" alt="" style="width:95%">
+<img src="./assets/media/winform-dev-menu-permission-4.webp" alt="" style="width:95%">
 
 ## 测试与运行
 因为我们最新hmx框架是完全前后端分离的，所以你在测试的时候要确保后端服务已经启动，或者同时启动。

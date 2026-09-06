@@ -6,6 +6,8 @@ dist/
 
 # VitePress cache
 .vitepress/cache/
+.vitepress/.temp/
+docs/.vitepress/.temp/
 
 # OS
 .DS_Store

@@ -51,7 +51,7 @@ src\pages\basic\bas002\components
 
 里面创建orderModal.vue
 
-<img src="./assets/media/web-dev-new-page-1.png" alt="" style="width:40%">
+<img src="./assets/media/web-dev-new-page-1.webp" alt="" style="width:40%">
 
 src\pages\basic\bas002\index.vue 代码如下：
 
@@ -468,7 +468,7 @@ tips: 通常情况下不需要去理解和修改index.ts, 只需要在modules目
 
 如下图：
 
-<img src="./assets/media/web-dev-request-data-8.png" alt="" style="width:35%">
+<img src="./assets/media/web-dev-request-data-8.webp" alt="" style="width:35%">
 
 然后我们就可以在前端的页面直接使用了：
 

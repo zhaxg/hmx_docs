@@ -18,19 +18,19 @@
 
 找到对应的版本进行下载：
 
-<img src="./assets/media/hmx-app-server-3.png" alt="" style="width:90%">
+<img src="./assets/media/hmx-app-server-3.webp" alt="" style="width:90%">
 
 ![](./assets/media/hmx-app-server-4.webp)
 
 直到安装完成。执行命令检测：
 
-<img src="./assets/media/hmx-app-server-5.png" alt="" style="width:30%">
+<img src="./assets/media/hmx-app-server-5.webp" alt="" style="width:30%">
 
 完成后，我们的服务器就可以跑我们的应用服务了！
 
 发布我们的应用服务，为了演示我们发布到本地目录：
 
-<img src="./assets/media/hmx-app-server-6.png" alt="" style="width:65%"> ![](./assets/media/hmx-app-server-7.webp)
+<img src="./assets/media/hmx-app-server-6.webp" alt="" style="width:65%"> ![](./assets/media/hmx-app-server-7.webp)
 
 ![](./assets/media/hmx-app-server-8.webp)
 
@@ -54,7 +54,7 @@
 
 ![](./assets/media/hmx-app-server-11.webp)
 
-<img src="./assets/media/hmx-app-server-12.png" alt="" style="width:60%">
+<img src="./assets/media/hmx-app-server-12.webp" alt="" style="width:60%">
 
 在Application-Application Path中选择你的可执行文件.exe，确认后会自动填入Startup directory，Service name处可以修改服务名
 
