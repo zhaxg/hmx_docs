@@ -1,6 +1,6 @@
 /**
  * 批量压缩图片脚本
- * 用法：node scripts/compress-images.mjs [--quality 80] [--format webp]
+ * 用法：node scripts/zhaxg-images-compress.mjs [--quality 80] [--format jpeg] [--resize 1200]
  *
  * 输出到 docs/assets/media/compressed/
  */
@@ -18,15 +18,16 @@ function getArg(name, fallback) {
   return i !== -1 ? args[i + 1] : fallback
 }
 const quality = parseInt(getArg('--quality', '80'), 10)
-const format = getArg('--format', 'webp') // webp, jpeg, png
+const format = getArg('--format', 'jpeg') // jpeg, webp, png
+const resize = parseInt(getArg('--resize', '1200'), 10) // max width in px, 0 = no resize
 
-const EXTS = new Set(['.png', '.jpg', '.jpeg', '.gif', '.bmp', '.tiff'])
+const EXTS = new Set(['.png', '.jpg', '.jpeg', '.gif', '.bmp', '.tiff', '.webp'])
 
 mkdirSync(DST, { recursive: true })
 
 const files = readdirSync(SRC).filter(f => EXTS.has(extname(f).toLowerCase()))
 console.log(`Found ${files.length} images in ${SRC}`)
-console.log(`Output: ${DST}  Format: ${format}  Quality: ${quality}\n`)
+console.log(`Output: ${DST}  Format: ${format}  Quality: ${quality}${resize ? '  MaxWidth: ' + resize + 'px' : ''}\n`)
 
 let totalOrig = 0
 let totalComp = 0
@@ -43,6 +44,9 @@ for (const file of files) {
     const origSize = (await img.toBuffer()).length
 
     let pipeline = img
+    if (resize && meta.width > resize) {
+      pipeline = pipeline.resize({ width: resize, withoutEnlargement: true })
+    }
     if (format === 'webp') {
       pipeline = pipeline.webp({ quality, effort: 4 })
     } else if (format === 'jpeg') {

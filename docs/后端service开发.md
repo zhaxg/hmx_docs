@@ -117,9 +117,9 @@ public partial class TbbDeptMapping : ILinq2dbFluentEnityMapping
 
 当然winform也是有的；
 
-![](./assets/media/backend-dev-table-entity-1.webp)
+![](./assets/media/backend-dev-table-entity-1.jpg)
 
-![](./assets/media/backend-dev-table-entity-2.webp)
+![](./assets/media/backend-dev-table-entity-2.jpg)
 
 ## 新增服务
 
@@ -280,9 +280,9 @@ public class InputZbsDto
 
 写完了，你就可以运行程序了，然后访问[http://192.168.132.68:5225/swagger/index.html](http://192.168.132.68:5225/swagger/index.html)，你会看到：
 
-![](./assets/media/backend-dev-new-service-3.webp)
+![](./assets/media/backend-dev-new-service-3.jpg)
 
-![](./assets/media/backend-dev-new-service-4.webp)
+![](./assets/media/backend-dev-new-service-4.jpg)
 
 到这里，你的后端服务就成功了！
 
@@ -1080,9 +1080,9 @@ d----- 2025/8/4 15:12 web // hmxweb服务静态文件
 
 手动部署的情形下，我们在自己的开发工具通过publish分别完成前端和后端的文件的发布到文件夹。
 
-![](./assets/media/backend-dev-publish-deploy-5.webp)
+![](./assets/media/backend-dev-publish-deploy-5.jpg)
 
-![](./assets/media/backend-dev-publish-deploy-6.webp)
+![](./assets/media/backend-dev-publish-deploy-6.jpg)
 
 发布完成把d:\gitrepos\hmx\admin\output\windows\release\net10.0-windows\publish放到
 
@@ -1094,7 +1094,7 @@ d:\gitrepos\hmx\admin\output\services\release\net10.0\publish\update 目录进�
 
 D:\mes-apps\api 目录；
 
-![](./assets/media/backend-dev-publish-deploy-7.webp)
+![](./assets/media/backend-dev-publish-deploy-7.jpg)
 
 找到你的后端启动程序，Hmx.Service.Startup.exe 直接打开，后端服务就运行成功了。
 
@@ -1106,7 +1106,7 @@ D:\mes-apps\api 目录；
 
 用这个工具就行了，具体的教程可以在网络上寻找。
 
-<img src="./assets/media/backend-dev-publish-deploy-8.webp" alt="" style="width:55%">
+<img src="./assets/media/backend-dev-publish-deploy-8.jpg" alt="" style="width:55%">
 
 继续，我们不可能每次发布都这么手工操作一遍，所以需要devops持续拉取代码自动生成自动发布；
 

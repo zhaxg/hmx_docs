@@ -59,7 +59,7 @@ const routeOrder = ['/index.html', ...(sidebar ? collectLinks(sidebar).map(toRou
 
 export default defineUserConfig({
   puppeteerLaunchOptions: {
-    executablePath: findBrowser(),
+    executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
   },
   pdfOptions: {
     format: 'A4',

@@ -12,7 +12,7 @@
 ## Azure DevOps方案
 Azure DevOps 是微软推出的一站式 DevOps 平台，提供从代码托管到应用部署的全流程服务。与自行搭建 Jenkins 等工具链相比，Azure DevOps 采用 SaaS 服务模式，无需维护基础设施，团队可开箱即用，专注于业务交付。HMX 工业互联网平台基于 .NET 10 技术栈，与 Azure DevOps 天然集成，可快速落地持续集成与持续部署能力。
 
-<img src="./assets/media/devops-cicd-Azure-devops-plan-1.webp" alt="" style="width:85%">
+<img src="./assets/media/devops-cicd-Azure-devops-plan-1.jpg" alt="" style="width:85%">
 
 Azure DevOps 由五个核心功能模块组成，覆盖软件交付全生命周期：
 
@@ -26,10 +26,10 @@ Azure DevOps 由五个核心功能模块组成，覆盖软件交付全生命周�
 
 \*作为一站式解决方案，强烈推荐团队使用！\*\*
 
-![](./assets/media/devops-cicd-Azure-devops-plan-2.webp)
+![](./assets/media/devops-cicd-Azure-devops-plan-2.jpg)
 
 ## Jenkins方案
-<img src="./assets/media/devops-cicd-jenkins-plan-3.webp" alt="" style="width:90%">
+<img src="./assets/media/devops-cicd-jenkins-plan-3.jpg" alt="" style="width:90%">
 
 Jenkins 本身不提供代码托管功能，需要与外部 Git 代码库配合使用。根据企业的部署环境和网络条件，可以选择 **自建代码库** 或 **在线代码托管平台** 两种方案。
 
@@ -57,4 +57,4 @@ Jenkins 本身不提供代码托管功能，需要与外部 Git 代码库配合�
 | 开源项目或已有 GitHub 生态   | **GitHub**        | 社区活跃，生态完善                |
 | 需要一体化 DevOps 平台       | **GitLab**        | CI/CD、容器仓库、安全扫描功能全面 |
 
-![](./assets/media/devops-cicd-jenkins-plan-4.webp)
+![](./assets/media/devops-cicd-jenkins-plan-4.jpg)

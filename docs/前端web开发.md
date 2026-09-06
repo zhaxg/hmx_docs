@@ -51,7 +51,7 @@ src\pages\basic\bas002\components
 
 里面创建orderModal.vue
 
-<img src="./assets/media/web-dev-new-page-1.webp" alt="" style="width:40%">
+<img src="./assets/media/web-dev-new-page-1.jpg" alt="" style="width:40%">
 
 src\pages\basic\bas002\index.vue 代码如下：
 
@@ -414,16 +414,16 @@ tips: 通常情况下不需要去理解和修改index.ts, 只需要在modules目
 
 您只需要配置后台的菜单即可。
 
-![](./assets/media/web-dev-route-menu-2.webp)
+![](./assets/media/web-dev-route-menu-2.jpg)
 
-![](./assets/media/web-dev-route-menu-3.webp)
+![](./assets/media/web-dev-route-menu-3.jpg)
 
 ## 权限控制
 权限控制目前分为两个部分，一个是菜单，实际上是由后端生成的动态路由，另外一个是前端的组件权限控制，比如控制某个按钮不可见。这里只说关于按钮的权限控制，其他组件亦可。
 
-![](./assets/media/web-dev-permission-control-4.webp)
+![](./assets/media/web-dev-permission-control-4.jpg)
 
-![](./assets/media/web-dev-permission-control-5.webp)
+![](./assets/media/web-dev-permission-control-5.jpg)
 
 在这里配置好要受控的组件【按钮】，注意【编码】就是前后端对应的匹配点。
 
@@ -460,15 +460,15 @@ tips: 通常情况下不需要去理解和修改index.ts, 只需要在modules目
 ## 请求与数据
 我们的后台服务是全部自动生成前端的请求与接口的，您可以按以下关键点生成：
 
-![](./assets/media/web-dev-request-data-6.webp)
+![](./assets/media/web-dev-request-data-6.jpg)
 
-![](./assets/media/web-dev-request-data-7.webp)
+![](./assets/media/web-dev-request-data-7.jpg)
 
 生成完了，您可以得到三个文件，类型接口、枚举接口、服务接口，放入服务对应的文件夹，比如：src\api\admin
 
 如下图：
 
-<img src="./assets/media/web-dev-request-data-8.webp" alt="" style="width:35%">
+<img src="./assets/media/web-dev-request-data-8.jpg" alt="" style="width:35%">
 
 然后我们就可以在前端的页面直接使用了：
 

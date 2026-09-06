@@ -14,7 +14,7 @@ https://learn.microsoft.com/zh-cn/azure/devops/server/download/azuredevopsserver
 
 都是傻瓜式的安装，如下图：
 
-<img src="./assets/media/azure-devops-install-1.webp" alt="" style="width:75%">
+<img src="./assets/media/azure-devops-install-1.jpg" alt="" style="width:75%">
 
 等待安装完毕后，重启系统。
 
@@ -24,11 +24,11 @@ https://learn.microsoft.com/zh-cn/azure/devops/server/download/azuredevopsserver
 
 我们直接点击 "Start Wizard" 开始配置
 
-![](./assets/media/azure-devops-setup-wizard-2.webp)
+![](./assets/media/azure-devops-setup-wizard-2.jpg)
 
 选择 "This is a new Azure DevOps Server deployment"，点击 "Next" 下一步
 
-![](./assets/media/azure-devops-setup-wizard-3.webp)
+![](./assets/media/azure-devops-setup-wizard-3.jpg)
 
 默认选择 "New Deployment - Advanced"，下一步即可
 
@@ -36,25 +36,25 @@ https://learn.microsoft.com/zh-cn/azure/devops/server/download/azuredevopsserver
 
 [Sql Server 下载](https://www.microsoft.com/zh-cn/sql-server/sql-server-downloads?rtc=1)
 
-![](./assets/media/azure-devops-setup-wizard-4.webp)
+![](./assets/media/azure-devops-setup-wizard-4.jpg)
 
 默认将已经安装好的 Sql Server 的实例名显示出来（可用点击旁边的 Test 进行测试）
 
-![](./assets/media/azure-devops-setup-wizard-5.webp)
+![](./assets/media/azure-devops-setup-wizard-5.jpg)
 
 ## 端口与搜索配置
 
 关于应用端口配置，我们点击 "Edit Site Setting" 修改默认的端口，将 80 改为 8080，并且取消 SSH Service 服务
 
-![](./assets/media/azure-devops-port-search-confi-6.webp)
+![](./assets/media/azure-devops-port-search-confi-6.jpg)
 
 对于 Azure DevOps Server 的搜索配置，我们需要开启 ES 搜索
 
-![](./assets/media/azure-devops-port-search-confi-7.webp)
+![](./assets/media/azure-devops-port-search-confi-7.jpg)
 
 项目集合配置，默认会为我们撞见一个新的项目集合，集合名字默认为 "DefaultCollection"
 
-![](./assets/media/azure-devops-port-search-confi-8.webp)
+![](./assets/media/azure-devops-port-search-confi-8.jpg)
 
 ## 环境检查与部署
 
@@ -62,23 +62,23 @@ https://learn.microsoft.com/zh-cn/azure/devops/server/download/azuredevopsserver
 
 > **重点**：如果我们没有提前安装 Java 环境的话，只需要勾选 "install Azul Aulu OpenJDK 8" 即可
 
-![](./assets/media/azure-devops-env-check-deploy-9.webp)
+![](./assets/media/azure-devops-env-check-deploy-9.jpg)
 
 ## 验证访问
 
 等待配置执行完成，我们可用尝试访问打开配置好的页面，我本地环境（http://cnbateblogweb:8080）
 
-![](./assets/media/azure-devops-verify-access-10.webp)
+![](./assets/media/azure-devops-verify-access-10.jpg)
 
-![](./assets/media/azure-devops-verify-access-11.webp)
+![](./assets/media/azure-devops-verify-access-11.jpg)
 
 注意，访问链接的时候会提醒我们要进行 Windows 认证登录，**当前 VM 的本地管理员账号也就是 Azure DevOps Server 的管理员账号**
 
-![](./assets/media/azure-devops-verify-access-12.webp)
+![](./assets/media/azure-devops-verify-access-12.jpg)
 
 认证成功后，我们就看到这样的画面
 
-![](./assets/media/azure-devops-verify-access-13.webp)
+![](./assets/media/azure-devops-verify-access-13.jpg)
 
 Bingo，成功，撒花🎉🎉🎉🎉🎉🎉
 

@@ -1,6 +1,6 @@
 # HiMind 工业互联网平台 - 技术文档
 
-基于 [VitePress](https://vitepress.dev/) 构建的 HMX 技术文档站点。
+基于 [VitePress](https://vitepress.dev/) 构建的 工业互联网平台 技术文档站点。
 
 ## 快速开始
 
@@ -36,7 +36,7 @@ npm run export
 ## 图片压缩
 
 ```bash
-node scripts/zhaxg-images-compress.mjs --quality 80 --format webp
+node scripts/zhaxg-images-compress.mjs --quality 80 --format jpeg --resize 1200
 ```
 
 压缩后的图片输出到 `docs/assets/media/compressed/`，对比效果后手动替换。
@@ -45,7 +45,7 @@ node scripts/zhaxg-images-compress.mjs --quality 80 --format webp
 
 ```
 ├── docs/                  # Markdown 源文件
-│   └── assets/media/      # 图片（WebP 格式）
+│   └── assets/media/      # 图片（JPEG 格式，1200px 宽）
 ├── scripts/               # 构建与导出脚本
 │   ├── pdfexp.ps1         # PDF 导出入口
 │   ├── pdfexp-config.ts   # PDF 导出配置
@@ -58,3 +58,5 @@ node scripts/zhaxg-images-compress.mjs --quality 80 --format webp
 │   └── theme/             # 自定义主题
 └── dist/                  # 构建产物（已 gitignore）
 ```
+
+红河谷 & 红谷软件 版权所有 2026

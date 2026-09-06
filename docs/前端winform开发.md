@@ -7,11 +7,11 @@
 
 参考下面的项目文件结构：
 
-<img src="./assets/media/winform-dev-new-page-1.webp" alt="" style="width:45%">
+<img src="./assets/media/winform-dev-new-page-1.jpg" alt="" style="width:45%">
 
 画面你可以安装dx控件的使用说明自己设计：
 
-![](./assets/media/winform-dev-new-page-2.webp)
+![](./assets/media/winform-dev-new-page-2.jpg)
 
 页面的主要逻辑的代码也很简单：（你的页面必须继承 **HmxBaseForm** ）
 
@@ -250,16 +250,16 @@ namespace DDH.TQMES.Winform.SIM.Forms
 ## 配置菜单与权限
 如果你的页面继承了HmxBaseForm，没有编译错误，你启动hmx框架，在系统管理—资源管理里面就可以配置菜单了：
 
-![](./assets/media/winform-dev-menu-permission-3.webp)
+![](./assets/media/winform-dev-menu-permission-3.jpg)
 
-<img src="./assets/media/winform-dev-menu-permission-4.webp" alt="" style="width:95%">
+<img src="./assets/media/winform-dev-menu-permission-4.jpg" alt="" style="width:95%">
 
 ## 测试与运行
 因为我们最新hmx框架是完全前后端分离的，所以你在测试的时候要确保后端服务已经启动，或者同时启动。
 
 我们一般这么设置：
 
-![](./assets/media/winform-dev-test-run-5.webp)
+![](./assets/media/winform-dev-test-run-5.jpg)
 
 这样你就可以很好的同时运行和调试前端和后端了。
 

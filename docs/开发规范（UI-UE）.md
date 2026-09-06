@@ -16,7 +16,7 @@
 
 画面分层三个区域：查询条件区、多记录区、功能按钮区
 
-![](./assets/media/dev-standards-UI-UE-list-mode-1.webp)
+![](./assets/media/dev-standards-UI-UE-list-mode-1.jpg)
 
 基本功能要求：
 
@@ -41,7 +41,7 @@
 
 - 画面样例二（左右型）：
 
-![](./assets/media/dev-standards-UI-UE-list-mode-2.webp)
+![](./assets/media/dev-standards-UI-UE-list-mode-2.jpg)
 
 功能要求及规范同样例一。
 
@@ -64,7 +64,7 @@
 
 画面分层三个区域：条件区、信息展示区、功能按钮区
 
-![](./assets/media/dev-standards-UI-UE-detail-mod-3.webp)
+![](./assets/media/dev-standards-UI-UE-detail-mod-3.jpg)
 
 基本功能要求：
 
@@ -95,10 +95,10 @@
 
 - 画面样例一：
 
-![](./assets/media/dev-standards-UI-UE-Master-det-4.webp)
+![](./assets/media/dev-standards-UI-UE-Master-det-4.jpg)
 
 
-![](./assets/media/dev-standards-UI-UE-Master-det-5.webp)
+![](./assets/media/dev-standards-UI-UE-Master-det-5.jpg)
 
 基本功能要求：
 
@@ -126,7 +126,7 @@ Step2，提供PopForm子画面，录入Detail信息，暂存在客户端数据�
 
 - 画面样例一：
 
-![](./assets/media/dev-standards-UI-UE-List-detai-6.webp)
+![](./assets/media/dev-standards-UI-UE-List-detai-6.jpg)
 
 
 基本功能要求：
@@ -155,8 +155,8 @@ Step2，提供PopForm子画面，录入Detail信息，暂存在客户端数据�
 
 - 画面样例一：
 
-![](./assets/media/dev-standards-UI-UE-List-list-7.webp)
-![](./assets/media/dev-standards-UI-UE-List-list-8.webp)
+![](./assets/media/dev-standards-UI-UE-List-list-7.jpg)
+![](./assets/media/dev-standards-UI-UE-List-list-8.jpg)
 
 
 基本功能要求：
@@ -333,7 +333,7 @@ MsgBox.Show("确认要删除订单 XXXXXX 吗？", MsgBoxInfo,
 
 MessageBoxButtons.OKCancel, MessageBoxIcon.Warning);
 
-<img src="./assets/media/dev-standards-UI-UE-message-pr-9.webp" alt="" style="width:25%">
+<img src="./assets/media/dev-standards-UI-UE-message-pr-9.jpg" alt="" style="width:25%">
 
 图1
 
@@ -345,7 +345,7 @@ MsgBox.Show("是否要保存更改？", MsgBoxInfo,
 
 MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
-<img src="./assets/media/dev-standards-UI-UE-message-p-10.webp" alt="" style="width:20%">
+<img src="./assets/media/dev-standards-UI-UE-message-p-10.jpg" alt="" style="width:20%">
 
 图2
 
@@ -355,7 +355,7 @@ c） 提示类
 MsgBox.Show("新增成功。", MsgBoxInfo, MessageBoxButtons.OK,MessageBoxIcon.Information);
 ```
 
-<img src="./assets/media/dev-standards-UI-UE-message-p-11.webp" alt="" style="width:15%">
+<img src="./assets/media/dev-standards-UI-UE-message-p-11.jpg" alt="" style="width:15%">
 
 重要业务，例如评审及审核等，成功后都要有如上提示！
 
@@ -366,7 +366,7 @@ d） 错误类
 MsgBox.Show("具体的出错信息", MsgBoxInfo, MessageBoxButtons.OK,MessageBoxIcon.Error);
 ```
 
-<img src="./assets/media/dev-standards-UI-UE-message-p-12.webp" alt="" style="width:15%">
+<img src="./assets/media/dev-standards-UI-UE-message-p-12.jpg" alt="" style="width:15%">
 
 ### 画面排版规范
 

@@ -41,7 +41,7 @@ dnf localinstall compat-libstdc++-33-3.2.3-72.el7.x86_64.rpm
 dnf localinstall -y /opt/oracle-database-ee-19c-1.0-1.x86_64.rpm
 ```
 
-![](./assets/media/oracle-setup-1.webp)
+![](./assets/media/oracle-setup-1.jpg)
 
 第三步：配置数据库实例（关键步骤）
 

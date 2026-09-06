@@ -18,7 +18,7 @@ RabbitMQ 在我们的平台中并非强制依赖，可以根据实际情况使�
 
 我们假设操作系统均为Windows Server 2025 ，部署3个节点的rabbitmq。
 
-![](./assets/media/rabbitmq-setup-1.webp)
+![](./assets/media/rabbitmq-setup-1.jpg)
 
 ## 修改主机名
 
@@ -55,7 +55,7 @@ Rename-Computer -NewName "rabbitmq-node1" -Force
 
 访问 Erlang Solutions 官网下载对应 Windows 版本的 Erlang OTP 安装包。
 
-![](./assets/media/rabbitmq-setup-install-Erlang-2.webp)
+![](./assets/media/rabbitmq-setup-install-Erlang-2.jpg)
 
 ## 安装 RabbitMQ
 
