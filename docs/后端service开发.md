@@ -1050,67 +1050,130 @@ public class DbNorthwind : LinqToDB.Data.DataConnection
 **请参考 https://linq2db.github.io**
 
 ## 发布与部署
-重点：我们的后端基于.net10，前端winform也是，所以我们的后端服务器可以选择不同的操作系统，比如linux和windows。
 
-而且现在因为跨平台我们也不依赖IIS了，完全独立的采取windows服务部署。
+我们的后端基于 .NET 10，前端 WinForm 同样基于 .NET 10，后端服务器支持 Linux 和 Windows。由于跨平台特性，不依赖 IIS，完全独立地以 Windows 服务方式部署。
 
-假设远程服务器的目标文件夹为：D:\mes-apps ，这个文件夹里面我们一般会放如下内容：
+### 服务器目录结构
 
-Mode LastWriteTime Length Name
+假设远程服务器的目标文件夹为 `D:\mes-apps`，目录结构如下：
 
-\---- ------------- ------ ----
+```
+D:\mes-apps\
+├── api\                          # 后端服务和前端 WinForm 更新
+│   ├── Hmx.Service.Startup.exe
+│   ├── appsettings.json          # 环境配置（编译后替换）
+│   ├── version                   # 版本号文件
+│   └── update\                   # 前端更新包（自动更新用）
+│       ├── Hmx.Winforms.Startup.exe
+│       ├── AutoUpdater.exe
+│       └── ...
+├── apks\                         # 移动端 APK 文件
+├── logs\                         # 后端统一日志目录
+├── nginx\                        # Nginx 服务
+├── promtail\                     # 日志采集器
+├── report\                       # 报表服务
+├── upload\                       # 文件上传目录
+└── web\                          # 前端静态文件
+```
 
-d----- 2026/6/12 16:34 api // 后端服务和前端winform更新
+本章节主要讲解 `api` 目录的发布与部署。
 
-d----- 2025/8/26 15:13 apks // 移动端apk文件
+### 手动部署
 
-d----- 2025/12/3 15:20 logs // 后端统一日志目录
+#### 1. 发布文件
 
-d----- 2025/9/1 14:48 nginx // 后端nginx服务
-
-d----- 2025/11/29 22:04 promtail // 后端日志采集器
-
-d----- 2025/8/16 9:40 report // 后端报表服务
-
-d----- 2025/12/23 11:07 upload // 各种安装文件临时文件
-
-d----- 2025/8/4 15:12 web // hmxweb服务静态文件
-
-本章节我们主要讲 api目录的发布与部署。
-
-手动部署的情形下，我们在自己的开发工具通过publish分别完成前端和后端的文件的发布到文件夹。
+在开发工具中通过 Publish 分别完成前端和后端文件的发布：
 
 ![](./assets/media/backend-dev-publish-deploy-5.jpg)
 
 ![](./assets/media/backend-dev-publish-deploy-6.jpg)
 
-发布完成把d:\gitrepos\hmx\admin\output\windows\release\net10.0-windows\publish放到
+#### 2. 前后端集成
 
-d:\gitrepos\hmx\admin\output\services\release\net10.0\publish\update 目录进行合并，这样前后端就集成到一起了，
+将前端发布目录（`output\windows\release\net10.0-windows\publish`）复制到后端的 `update` 子目录中进行合并：
 
-这么做是因为使用了内置的自动更新服务。【参考自动更新章节】
+```
+output\services\release\net10.0\publish\
+├── Hmx.Service.Startup.exe       # 后端启动程序
+├── appsettings.json
+└── update\                       # 前端更新包（合并到此处）
+    ├── Hmx.Winforms.Startup.exe
+    └── ...
+```
 
-然后把d:\gitrepos\hmx\admin\output\services\release\net10.0\publish 文件夹里面的内容复制到服务器端的：
+> 前后端集成在 `update` 目录是为了配合内置的自动更新服务。参考「自动更新」章节。
 
-D:\mes-apps\api 目录；
+#### 3. 部署到服务器
+
+将合并后的 `publish` 文件夹内容复制到服务器的 `D:\mes-apps\api` 目录：
 
 ![](./assets/media/backend-dev-publish-deploy-7.jpg)
 
-找到你的后端启动程序，Hmx.Service.Startup.exe 直接打开，后端服务就运行成功了。
+#### 4. 启动服务
 
-下一步，我们需要把他改造为windows服务，而不是一个console命令行运行；
+找到后端启动程序 `Hmx.Service.Startup.exe`，直接运行即可。
 
-[https://nssm.cc/download](https://nssm.cc/download)
+#### 5. 注册为 Windows 服务
 
-**NSSM - the Non-Sucking Service Manager**
-
-用这个工具就行了，具体的教程可以在网络上寻找。
+使用 [NSSM](https://nssm.cc/download)（Non-Sucking Service Manager）将应用注册为 Windows 服务，避免每次手动启动：
 
 <img src="./assets/media/backend-dev-publish-deploy-8.jpg" alt="" style="width:55%">
 
-继续，我们不可能每次发布都这么手工操作一遍，所以需要devops持续拉取代码自动生成自动发布；
+NSSM 的使用教程可参考网络资料。
 
-**main-pipelines.yml**
+### CI/CD 流水线
+
+手动部署繁琐且容易出错，项目通过 Azure DevOps Pipeline 实现自动化构建和部署。
+
+> **前提**：需要先完成 Azure DevOps Server 的搭建，参考 [Azure DevOps 服务器搭建](./azure-devops服务器搭建)。
+
+#### 流水线架构
+
+```mermaid
+flowchart LR
+    subgraph Stage1["Stage 1: Build — 编译构建"]
+        direction TB
+        A1("1. Checkout 代码（含子模块）") --> A2("2. NuGet 还原")
+        A2 --> A3("3. Publish 后端服务")
+        A3 --> A4("4. Publish 前端 WinForms")
+        A4 --> A5("5. 后处理\n环境配置·版本号·签名·清理")
+        A5 --> A6("6. 发布构建产物")
+    end
+
+    Stage1 -->|"触发部署"| Stage2
+
+    subgraph Stage2["Stage 2: Deploy — 部署"]
+        direction TB
+        B1("1. 下载构建产物") --> B2("2. 停止服务 NSSM")
+        B2 --> B3("3. 传输文件\nrobocopy / boltgo")
+        B3 --> B4("4. 启动服务 NSSM")
+    end
+
+    style Stage1 fill:#e8f4fd,stroke:#1a73e8,color:#1a1a1a
+    style Stage2 fill:#e8f8e8,stroke:#2e7d32,color:#1a1a1a
+```
+
+#### 流水线文件结构
+
+```
+项目根目录/
+├── scripts/
+│   ├── pipelines-main-PRD.yaml              # 主流水线（PRD 环境）
+│   ├── pipelines-main-DEV.yaml              # 主流水线（DEV 环境）
+│   ├── pipelines-scripts-post-build-process.yml   # 编译后处理模板
+│   ├── pipelines-scripts-deploy-service.yml       # 部署服务模板
+│   ├── pipelines-scripts-robocopy-deploy.yml      # robocopy 传输模板
+│   ├── pipelines-scripts-boltgo-deploy.yml        # boltgo 传输模板
+│   ├── pipelines-scripts-winrm-exec.yml           # WinRM 远程执行模板
+│   ├── app-services-PRD.config.json               # 后端 PRD 配置
+│   ├── app-services-DEV.config.json               # 后端 DEV 配置
+│   ├── app-winforms-PRD.config.json               # 前端 PRD 配置
+│   └── AutoUpdater-signed.exe                     # 自动更新程序
+```
+
+#### 主流水线配置
+
+##### DEV 环境（pipelines-main-DEV.yaml）
 
 ```yaml
 trigger: none
@@ -1122,6 +1185,7 @@ variables:
   - group: deploy_secrets_tqmes_DEV
 
 stages:
+  # ==================== Stage 1: 编译构建 ====================
   - stage: Build
     displayName: 编译构建
     jobs:
@@ -1164,11 +1228,11 @@ stages:
                 /p:PublishDir="$(Build.SourcesDirectory)\output\publish\winforms"
                 /p:UseAppHost=true
 
-          # 调用统一的 post-build 处理模板（DEV 环境）
+          # 调用统一的 post-build 处理模板
           - template: pipelines-scripts-post-build-process.yml
             parameters:
-              cfgStartup: 'DDH.TQMES.Winform.Startup'  # 前端启动程序名
-              cfgEnv: 'DEV'                             # DEV 环境，会自动使用 -dev.config.json
+              cfgStartup: 'DDH.TQMES.Winform.Startup'
+              cfgEnv: 'DEV'
 
           # 发布构建产物
           - task: PublishBuildArtifacts@1
@@ -1178,12 +1242,13 @@ stages:
               ArtifactName: 'drop'
               publishLocation: 'Container'
 
+  # ==================== Stage 2: 部署 ====================
   - stage: Deploy
     displayName: 部署测试服务器
     dependsOn: Build
     jobs:
       - job: DeployServer1Service
-        displayName: 部署到测试服务器49
+        displayName: 部署到测试服务器
         steps:
           - template: pipelines-scripts-deploy-service.yml
             parameters:
@@ -1193,14 +1258,113 @@ stages:
               serviceName: ddh-tqmes-app-api
 ```
 
-**pipelines-scripts-post-build-process.yml**
+##### PRD 环境（pipelines-main-PRD.yaml）
+
+与 DEV 环境的差异主要在于：变量组、NuGet 源路径、部署到多台服务器。
+
+```yaml
+trigger: none
+
+pool:
+  name: default
+
+variables:
+  - group: deploy_secrets_hgmes_PRD
+
+stages:
+  # ==================== Stage 1: 编译构建 ====================
+  - stage: Build
+    displayName: 编译构建
+    jobs:
+      - job: BuildJob
+        displayName: 编译 MES-PRD 项目
+        steps:
+          - checkout: self
+            submodules: true
+            clean: true
+
+          # 拉取依赖仓库
+          - checkout: git://HgGzMes/Hmx_Admin
+            path: Hmx.Admin
+
+          - task: PowerShell@2
+            displayName: "Nuget包还原"
+            inputs:
+              targetType: "inline"
+              script: |
+                dotnet restore "$(Build.SourcesDirectory)/HgGzMes/HgGzMes.slnx" \
+                  --configfile "C:/AzureAgent/_work/nuget.config"
+
+          - task: DotNetCoreCLI@2
+            displayName: "Publish Services"
+            inputs:
+              command: "publish"
+              workingDirectory: $(Build.SourcesDirectory)/HgGzMes
+              projects: ".../HgGzMes.Service.Startup.csproj"
+              arguments: >
+                --configuration Release --no-restore
+                /p:PublishDir=".../output/publish/services"
+
+          - task: DotNetCoreCLI@2
+            displayName: "Publish WinForms"
+            inputs:
+              command: "publish"
+              workingDirectory: $(Build.SourcesDirectory)/HgGzMes
+              projects: ".../HgGzMes.Winform.Startup.csproj"
+              arguments: >
+                --configuration Release --no-restore
+                /p:PublishDir=".../output/publish/winforms"
+                /p:UseAppHost=true
+
+          - template: pipelines-scripts-post-build-process.yml
+            parameters:
+              cfgStartup: "HgGzMes.Winform.Startup"
+              cfgEnv: "PRD"
+
+          - task: PublishBuildArtifacts@1
+            displayName: "发布构建产物"
+            inputs:
+              PathtoPublish: '.../output/publish'
+              ArtifactName: "drop"
+
+  # ==================== Stage 2: 部署 ====================
+  - stage: Deploy
+    displayName: 部署生产服务器
+    dependsOn: Build
+    jobs:
+      - job: DeployServer1Service
+        displayName: "部署到服务器A"
+        steps:
+          - template: pipelines-scripts-deploy-service.yml
+            parameters:
+              serverIp: $(SERVER_A_IP)
+              username: $(SERVER_A_USER)
+              password: $(SERVER_A_PWD)
+              serviceName: hggzmesapi
+
+      - job: DeployServer2Service
+        displayName: "部署到服务器B"
+        steps:
+          - template: pipelines-scripts-deploy-service.yml
+            parameters:
+              serverIp: $(SERVER_B_IP)
+              username: $(SERVER_B_USER)
+              password: $(SERVER_B_PWD)
+              serviceName: hggzmesapi
+```
+
+#### 编译后处理模板
+
+**文件**：`pipelines-scripts-post-build-process.yml`
+
+**功能**：写入版本号、删除调试文件、替换环境配置、复制自动更新程序、代码签名。
 
 ```yaml
 parameters:
   - name: cfgStartup       # 启动程序名（不含 .exe），例如 DDH.TQMES.Winform.Startup
     type: string
     default: 'DDH.TQMES.Winform.Startup'
-  - name: cfgEnv           # 环境：PRD 或 DEV（带前缀避免冲突）
+  - name: cfgEnv           # 环境：PRD 或 DEV
     type: string
     default: 'PRD'
 
@@ -1215,37 +1379,39 @@ steps:
         $dropPath   = "$(Build.SourcesDirectory)\output\publish"
         $scriptPath = "$(Build.SourcesDirectory)\scripts"
 
-        # 固定路径（已通过 publish --output 控制）
         $servicesPath = Join-Path $dropPath "services"
         $winformsPath = Join-Path $dropPath "winforms"
 
-        # 启动程序文件名
         $startupExe       = "$cfgStartup.exe"
         $startupSignedExe = "$cfgStartup-signed.exe"
         $buildVersion = "Build_$(Get-Date -Format 'yyyyMMdd_HHmmss')"
 
         Write-Host "=== 开始编译后处理 ==="
-        Write-Host "环境: $cfgEnv"
-        Write-Host "启动程序: $startupExe"
-        Write-Host "版本号: $buildVersion"
+        Write-Host "环境: $cfgEnv | 启动程序: $startupExe | 版本号: $buildVersion"
 
         # 写入版本文件
         $buildVersion > (Join-Path $servicesPath "version")
         $buildVersion > (Join-Path $winformsPath "version")
 
-        # 删除不需要的文件
-        Get-ChildItem -Path $dropPath -Recurse -Include *.pdb, *.xml, appsettings.json | Remove-Item -Force -ErrorAction SilentlyContinue
+        # 删除调试文件和默认配置
+        Get-ChildItem -Path $dropPath -Recurse `
+          -Include *.pdb, *.xml, appsettings.json | Remove-Item -Force -ErrorAction SilentlyContinue
 
         # 复制环境配置文件
-        Copy-Item -Path "$scriptPath\app-services-$cfgEnv.config.json" -Destination "$servicesPath\appsettings.json" -Force
-        Copy-Item -Path "$scriptPath\app-winforms-$cfgEnv.config.json" -Destination "$winformsPath\appsettings.json" -Force
+        Copy-Item "$scriptPath\app-services-$cfgEnv.config.json" `
+          "$servicesPath\appsettings.json" -Force
+        Copy-Item "$scriptPath\app-winforms-$cfgEnv.config.json" `
+          "$winformsPath\appsettings.json" -Force
 
-        # 复制 AutoUpdater
-        Copy-Item -Path "$scriptPath\startup\AutoUpdater-signed.exe" -Destination "$winformsPath\AutoUpdater.exe" -Force
-        Copy-Item -Path "$scriptPath\startup\AutoUpdater-$cfgEnv.exe.config" -Destination "$winformsPath\AutoUpdater.exe.config" -Force
+        # 复制自动更新程序
+        Copy-Item "$scriptPath\startup\AutoUpdater-signed.exe" `
+          "$winformsPath\AutoUpdater.exe" -Force
+        Copy-Item "$scriptPath\startup\AutoUpdater-$cfgEnv.exe.config" `
+          "$winformsPath\AutoUpdater.exe.config" -Force
 
         # 清理旧的签名临时文件
-        Get-ChildItem -Path "$scriptPath\startup" -Include *-signed.exe -Recurse | Remove-Item -Force -ErrorAction SilentlyContinue
+        Get-ChildItem -Path "$scriptPath\startup" `
+          -Include *-signed.exe -Recurse | Remove-Item -Force -ErrorAction SilentlyContinue
 
         # 代码签名
         $inFile  = Join-Path $winformsPath $startupExe
@@ -1258,13 +1424,16 @@ steps:
           -in $inFile `
           -out $outFile
 
-        # 替换回原文件
         Copy-Item -Path $outFile -Destination $inFile -Force
 
         Write-Host "=== 编译后处理完成 ==="
 ```
 
-**pipelines-scripts-deploy-service.yml**
+#### 部署服务模板
+
+**文件**：`pipelines-scripts-deploy-service.yml`
+
+**功能**：下载构建产物 → 停止 Windows 服务 → 传输文件到服务器 → 启动服务。
 
 ```yaml
 parameters:
@@ -1278,10 +1447,326 @@ parameters:
     type: string
 
 steps:
+  # 下载产物
+  - task: DownloadBuildArtifacts@1
+    displayName: '下载构建物到代理点'
+    inputs:
+      buildType: 'current'
+      downloadType: 'single'
+      artifactName: 'drop'
+      downloadPath: '$(System.DefaultWorkingDirectory)/output'
+
+  # 停止服务
+  - template: pipelines-scripts-winrm-exec.yml
+    parameters:
+      serverInfo: "${{ parameters.serverIp }} ${{ parameters.username }} ${{ parameters.password }}"
+      remoteCommand: |
+        & `"nssm.exe`" stop ${{ parameters.serviceName }} > `$null 2>&1
+
+  # 传输后端服务
+  - template: pipelines-scripts-robocopy-deploy.yml
+    parameters:
+      sourcePath: '$(System.DefaultWorkingDirectory)/output/drop/services'
+      targetPath: '$(MES_ROOT_PATH)/api'
+      serverIp: '${{ parameters.serverIp }}'
+      username: '${{ parameters.username }}'
+      password: '${{ parameters.password }}'
+      cleanTarget: true
+
+  # 传输前端更新包
+  - template: pipelines-scripts-robocopy-deploy.yml
+    parameters:
+      sourcePath: '$(System.DefaultWorkingDirectory)/output/drop/winforms'
+      targetPath: '$(MES_ROOT_PATH)/api/update'
+      serverIp: '${{ parameters.serverIp }}'
+      username: '${{ parameters.username }}'
+      password: '${{ parameters.password }}'
+      cleanTarget: true
+
+  # 启动服务
+  - template: pipelines-scripts-winrm-exec.yml
+    parameters:
+      serverInfo: "${{ parameters.serverIp }} ${{ parameters.username }} ${{ parameters.password }}"
+      remoteCommand: |
+        & `"nssm.exe`" start ${{ parameters.serviceName }} > `$null 2>&1
+```
+
+#### 文件传输模板
+
+项目提供两种文件传输方式，根据网络环境选择：
+
+| 模板 | 协议 | 端口 | 适用场景 |
+|------|------|------|----------|
+| **robocopy**（推荐） | SMB/CIFS | 445 | 445 端口可用，性能稳定 |
+| **boltgo** | QUIC | UDP 7879 | 445 端口被封锁 |
+
+> ⚠️ 445 端口可用时**优先使用 robocopy**，配置更简单、性能更稳定。
+
+##### robocopy 传输模板（推荐）
+
+**文件**：`pipelines-scripts-robocopy-deploy.yml`
+
+使用 Windows 内置的 robocopy 通过 SMB 协议传输文件，支持多线程（/MT:16）、断点续传、自动重试。
+
+```yaml
+parameters:
+  - name: sourcePath          # 本地源路径
+    type: string
+  - name: targetPath          # 远程目标路径（如 D:\mes-apps\api）
+    type: string
+  - name: serverIp            # 目标服务器 IP
+    type: string
+  - name: username            # 管理员用户名
+    type: string
+  - name: password            # 管理员密码
+    type: string
+  - name: cleanTarget         # 是否镜像清理（默认 true）
+    type: boolean
+    default: true
+
+steps:
   - task: PowerShell@2
-    displayName: '部署到服务器'
+    displayName: ${{ parameters.displayName }}
+    inputs:
+      targetType: inline
+      script: |
+        # 自动把 D:\path 转成 \\IP\D$\path
+        if ($dest -notmatch '^\\\\') {
+            $drive = $dest.Split(':\')[0] + '$'
+            $path  = $dest.Substring(3).Replace('\','\')
+            $dest  = "\\$ip\$drive\$path"
+        }
+
+        # 建立 SMB 连接
+        net use "\\$ip" $pass /user:$user >$null 2>&1
+
+        # 执行 robocopy
+        if ($clean -eq 'true') {
+            robocopy "$src" "$dest" /MIR /MT:16 /R:3 /W:5 /NP /NFL
+        } else {
+            robocopy "$src" "$dest" /E /MT:16 /R:3 /W:5 /NP /NFL
+        }
+```
+
+**robocopy 参数说明**：
+
+| 参数 | 说明 |
+|------|------|
+| `/MIR` | 镜像模式（同步删除目标多余文件） |
+| `/E` | 复制子目录（包括空目录） |
+| `/MT:16` | 16 线程并行复制 |
+| `/R:3` | 失败重试 3 次 |
+| `/W:5` | 重试间隔 5 秒 |
+| `/NP` | 不显示进度百分比 |
+| `/NFL` | 不记录文件名日志 |
+
+##### boltgo 传输模板
+
+**文件**：`pipelines-scripts-boltgo-deploy.yml`
+
+> [**boltgo**](https://github.com/zhaxg/boltgo) 是基于 QUIC 协议的高速文件传输工具，适用于 SMB/445 端口被封锁的内网环境。
+
+**前置条件**：
+1. 代理服务器和目标服务器均已将 `boltgo.exe` 加入 PATH
+2. 目标服务器开放 UDP 7879 端口
+3. 目标服务器 `boltgo recv` 常驻运行
+
+```yaml
+parameters:
+  - name: sourcePath          # 本地源路径
+    type: string
+  - name: targetPath          # 远程目标路径
+    type: string
+  - name: serverIp            # 目标服务器 IP
+    type: string
+  - name: username            # 管理员用户名
+    type: string
+  - name: password            # 管理员密码
+    type: string
+  - name: cleanTarget         # 是否清理目标目录（默认 true）
+    type: boolean
+    default: true
+
+steps:
+  - task: PowerShell@2
+    displayName: ${{ parameters.displayName }}
+    inputs:
+      targetType: inline
+      script: |
+        # 1. 探测服务端 dest 目录
+        $saveToBase = (boltgo probe "${ip}:7879").Trim()
+
+        # 2. boltgo 传输到临时子目录
+        $subDir = "deploy_$(Get-Random -SetSeed (Get-Date).Millisecond)"
+        boltgo send "$src" "${ip}:7879" "$subDir" --debug
+
+        # 3. WinRM 远程移动文件到最终目标
+        Invoke-Command -Session $session -ScriptBlock {
+          param($saveToBase, $subDir, $dest, $clean)
+          $src = Join-Path $saveToBase $subDir
+          $mode = if ($clean -eq "true") { "/MIR" } else { "/E" }
+          robocopy $src $dest $mode /MT:16 /R:3 /W:5
+        }
+```
+
+#### WinRM 远程执行模板
+
+**文件**：`pipelines-scripts-winrm-exec.yml`
+
+通过 WinRM 远程执行命令（如启动/停止服务）。
+
+**前置条件**：
+
+```powershell
+# 客户端（Azure DevOps 代理）配置
+winrm set winrm/config/client/auth '@{Basic="true"}'
+winrm set winrm/config/client '@{AllowUnencrypted="true"}'
+Set-Item WSMan:\localhost\Client\TrustedHosts -Value "*"
+
+# 目标服务器配置
+winrm set winrm/config/service/auth '@{Basic="true"}'
+winrm set winrm/config/service '@{AllowUnencrypted="true"}'
+```
+
+```yaml
+parameters:
+  - name: serverInfo
+    type: string   # 格式: "serverIp username password"
+  - name: remoteCommand
+    type: string
+
+steps:
+  - task: PowerShell@2
+    displayName: "远程执行命令"
     inputs:
       targetType: 'inline'
       script: |
-        # 部署脚本内容
+        $parts = "${{ parameters.serverInfo }}" -split '\s+'
+        $serverIp = $parts[0]
+        $username = $parts[1]
+        $password = $parts[2]
+
+        $Pass = ConvertTo-SecureString $password -AsPlainText -Force
+        $Creds = New-Object System.Management.Automation.PSCredential($username, $Pass)
+
+        Invoke-Command -ComputerName $serverIp -Port 5985 -Credential $Creds `
+          -Authentication Basic -UseSSL:$false -ScriptBlock {
+            param($cmd)
+            Invoke-Expression $cmd
+          } -ArgumentList "${{ parameters.remoteCommand }}"
 ```
+
+#### 配置步骤
+
+##### Step 1: 创建项目和仓库
+
+1. 在 Azure DevOps 中创建项目
+2. 导入 Git 仓库
+3. 配置子模块访问权限
+
+##### Step 2: 配置代理池
+
+1. 进入 **Project Settings** → **Agent pools**
+2. 创建或使用 `default` 代理池
+3. 确保代理服务器已安装：
+   - .NET SDK 10.0
+   - NuGet 配置文件
+   - boltgo.exe（如使用 boltgo 传输）
+   - nssm.exe（Windows 服务管理）
+
+##### Step 3: 创建变量组
+
+1. 进入 **Pipelines** → **Library**
+2. 创建变量组（如 `deploy_secrets_hgmes_PRD`）
+3. 添加以下变量：
+
+| 变量名 | 说明 | 示例 |
+|--------|------|------|
+| `SERVER_A_IP` | 服务器 A 的 IP | `10.11.5.49` |
+| `SERVER_A_USER` | 服务器 A 的用户名 | `admin` |
+| `SERVER_A_PWD` | 服务器 A 的密码 | `***`（标记为 Secret） |
+| `SERVER_B_IP` | 服务器 B 的 IP | `10.11.5.50` |
+| `SERVER_B_USER` | 服务器 B 的用户名 | `admin` |
+| `SERVER_B_PWD` | 服务器 B 的密码 | `***`（标记为 Secret） |
+| `MES_ROOT_PATH` | MES 安装根路径 | `D:\mes-apps` |
+
+##### Step 4: 配置环境配置文件
+
+在 `scripts` 目录下创建环境配置文件：
+
+**app-services-PRD.config.json**：
+```json
+{
+  "AppSettings": {
+    "loglevel": "info"
+  },
+  "ConnectionStrings": {
+    "redis": "10.11.5.49:6379,password=xxx",
+    "rabbitmq": "amqp://user:pass@10.11.5.57:5672/prd",
+    "masterdb": "Oracle.Managed://User Id=xxx;Password=xxx;Data Source=xxx"
+  },
+  "Urls": "http://0.0.0.0:5225"
+}
+```
+
+**app-winforms-PRD.config.json**：
+```json
+{
+  "AppSettings": {
+    "loglevel": "info"
+  },
+  "ConnectionStrings": {
+    "SignalR": "http://10.11.5.49:5225"
+  }
+}
+```
+
+##### Step 5: 创建流水线
+
+1. 进入 **Pipelines** → **New pipeline**
+2. 选择 **Existing Azure Pipelines YAML file**
+3. 选择对应的流水线文件（如 `scripts/pipelines-main-PRD.yaml`）
+4. 保存并运行
+
+#### 常见问题
+
+##### 1. NuGet 还原失败
+
+**原因**：nuget.config 路径错误或网络问题。
+
+**解决**：
+- 确认 `C:/AzureAgent/_work/nuget.config` 存在
+- 检查 NuGet 源是否可达
+
+##### 2. boltgo 传输失败
+
+**原因**：UDP 端口未开放或 boltgo 服务未启动。
+
+**解决**：
+- 检查目标服务器 7879 端口是否开放
+- 确认目标服务器 `boltgo recv` 正在运行
+- 测试连通性：`boltgo probe 10.11.5.49:7879`
+
+##### 3. WinRM 连接失败
+
+**原因**：WinRM 配置不正确。
+
+**解决**：
+```powershell
+# 在代理服务器上执行
+winrm set winrm/config/client/auth '@{Basic="true"}'
+winrm set winrm/config/client '@{AllowUnencrypted="true"}'
+Set-Item WSMan:\localhost\Client\TrustedHosts -Value "*"
+
+# 在目标服务器上执行
+winrm set winrm/config/service/auth '@{Basic="true"}'
+winrm set winrm/config/service '@{AllowUnencrypted="true"}'
+```
+
+##### 4. 服务启动失败
+
+**原因**：NSSM 未安装或服务名错误。
+
+**解决**：
+- 确认 nssm.exe 在目标服务器 PATH 中
+- 确认变量组中的 `serviceName` 与 NSSM 注册的服务名一致
