@@ -2,7 +2,7 @@
 layout: home
 
 hero:
-  name: HiMind HMX
+  name: HiMind(hmx)
   text: 工业互联网平台
   tagline: 基于 .NET 10 微服务架构的企业级数字化融合底座
   actions:

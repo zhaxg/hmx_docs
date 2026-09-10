@@ -40,8 +40,12 @@ export default defineConfig({
             "collapsed": false,
             "items": [
                   {
-                        "text": "架构图",
-                        "link": "/架构图"
+                        "text": "指导思想",
+                        "link": "/指导思想"
+                  },
+                  {
+                        "text": "系统架构",
+                        "link": "/系统架构"
                   },
                   {
                         "text": "主要技术栈",
