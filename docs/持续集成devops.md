@@ -12,7 +12,51 @@
 ## Azure DevOps方案
 Azure DevOps 是微软推出的一站式 DevOps 平台，提供从代码托管到应用部署的全流程服务。与自行搭建 Jenkins 等工具链相比，Azure DevOps 采用 SaaS 服务模式，无需维护基础设施，团队可开箱即用，专注于业务交付。HMX 工业互联网平台基于 .NET 10 技术栈，与 Azure DevOps 天然集成，可快速落地持续集成与持续部署能力。
 
-<img src="./assets/media/devops-cicd-Azure-devops-plan-1.jpg" alt="" style="width:85%">
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '14px'}}}%%
+graph LR
+    %% 定义节点样式
+    classDef nodeBox fill:#eaeaff,stroke:#c4c4e6,stroke-width:1px
+    %% 定义子图样式
+    classDef layerBox fill:#fcfae0,stroke:#d8d4a8,stroke-width:1px
+
+    %% 创建一个不可见的虚拟节点，用于强制形成上下阶梯式布局
+    Dummy[ ]:::hidden
+
+    %% --- 上方：部署目标层 ---
+    subgraph TargetLayer ["部署目标"]
+        direction LR
+        Docker["Docker<br/>镜像构建"]:::nodeBox
+        ACR["ACR<br/>容器镜像仓库"]:::nodeBox
+        K8s["AKS / 自建K8s<br/>容器编排"]:::nodeBox
+        Docker -- 推送 --> ACR
+        ACR -- 部署 --> K8s
+    end
+
+    %% --- 下方：Azure DevOps 服务层 ---
+    subgraph DevOpsLayer ["Azure DevOps 服务"]
+        direction LR
+        Repos["Azure Repos<br/>Git代码库"]:::nodeBox
+        Pipelines["Azure Pipelines<br/>CI/CD流水线"]:::nodeBox
+        Dummy ~~~ Artifacts
+        Artifacts["Azure Artifacts<br/>NuGet制品源"]:::nodeBox
+        Boards["Azure Boards<br/>工作项管理"]:::nodeBox
+        TestPlans["Azure Test Plans<br/>测试管理"]:::nodeBox
+
+        %% DevOps 内部的连线
+        Repos -- 拉取代码 --> Pipelines
+        Pipelines -- 打包发布 --> Artifacts
+        %% 垂直排布 Boards 和 TestPlans
+        Pipelines ~~~ Boards ~~~ TestPlans
+    end
+
+    %% --- 跨层级的连线（核心触发关系） ---
+    Pipelines -- 触发构建 --> Docker
+
+    %% --- 定义隐藏节点样式并应用 ---
+    class Dummy hidden
+    class TargetLayer,DevOpsLayer layerBox
+```
 
 Azure DevOps 由五个核心功能模块组成，覆盖软件交付全生命周期：
 
@@ -29,7 +73,59 @@ Azure DevOps 由五个核心功能模块组成，覆盖软件交付全生命周�
 ![](./assets/media/devops-cicd-Azure-devops-plan-2.jpg)
 
 ## Jenkins方案
-<img src="./assets/media/devops-cicd-jenkins-plan-3.jpg" alt="" style="width:90%">
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '14px'}}}%%
+graph LR
+    %% 定义节点样式
+    classDef nodeBox fill:#eaeaff,stroke:#c4c4e6,stroke-width:1px
+    %% 定义子图样式
+    classDef layerBox fill:#fcfae0,stroke:#d8d4a8,stroke-width:1px
+
+    %% --- 1. 开发阶段 ---
+    subgraph DevLayer ["开发阶段"]
+        direction LR
+        Git["Git<br/>代码仓库"]:::nodeBox
+    end
+
+    %% --- 2. 持续集成 ---
+    subgraph CILayer ["持续集成"]
+        direction LR
+        Jenkins["Jenkins<br/>流水线"]:::nodeBox
+        Jenkins ~~~ UnitTest
+        UnitTest["单元测试<br/>xUnit"]:::nodeBox
+        Jenkins ~~~ NuGet
+        NuGet["NuGet<br/>私有源"]:::nodeBox
+        Jenkins ~~~ SonarQube
+        SonarQube["SonarQube<br/>代码质量"]:::nodeBox
+    end
+
+    %% --- 3. 持续部署 ---
+    subgraph CDLayer ["持续部署"]
+        direction LR
+        Docker["Docker<br/>镜像构建"]:::nodeBox
+        Harbor["Harbor<br/>镜像仓库"]:::nodeBox
+        K8s["K8s<br/>容器编排"]:::nodeBox
+    end
+
+    %% --- 4. 运维监控 ---
+    subgraph OpsLayer ["运维监控"]
+        direction LR
+        Grafana["Grafana+Loki<br/>日志监控"]:::nodeBox
+    end
+
+    %% --- 建立跨层级的工作流连线 ---
+    Git -- 提交代码 --> Jenkins
+    Jenkins -- 触发测试 --> UnitTest
+    Jenkins -- 推送包 --> NuGet
+    Jenkins -- 静态扫描 --> SonarQube
+    Jenkins -- 触发构建 --> Docker
+    Docker --> Harbor
+    Harbor --> K8s
+    K8s -- 收集日志 --> Grafana
+
+    %% 应用大框背景样式
+    class DevLayer,CILayer,CDLayer,OpsLayer layerBox
+```
 
 Jenkins 本身不提供代码托管功能，需要与外部 Git 代码库配合使用。根据企业的部署环境和网络条件，可以选择 **自建代码库** 或 **在线代码托管平台** 两种方案。
 

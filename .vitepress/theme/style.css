@@ -60,24 +60,25 @@
   min-width: 32px; text-align: center; user-select: none;
 }
 
-.mermaid-chart { display: inline-block; }
+.mermaid-chart { display: inline-block; cursor: pointer; transition: opacity 0.2s; }
+.mermaid-chart:hover { opacity: 0.85; }
 
 /* 弹窗 */
 .mermaid-overlay {
   position: fixed; inset: 0; z-index: 9999;
-  background: rgba(0,0,0,0.5);
-  display: flex; align-items: center; justify-content: center; padding: 24px;
+  background: rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
 }
 .mermaid-dialog {
   background: var(--vp-c-bg, #fff); border-radius: 12px;
-  width: 90vw; max-width: 1200px; max-height: 90vh;
+  width: 95vw; max-width: 95vw; height: 90vh;
   display: flex; flex-direction: column;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
 }
 .mermaid-dialog-header {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 16px 20px; border-bottom: 1px solid var(--vp-c-divider, #e0e0e0);
-  font-weight: 600;
+  padding: 12px 20px; border-bottom: 1px solid var(--vp-c-divider, #e0e0e0);
+  font-weight: 600; flex-shrink: 0;
 }
 .mermaid-dialog-close {
   background: none; border: none; font-size: 1.2em; cursor: pointer;
@@ -85,6 +86,60 @@
 }
 .mermaid-dialog-close:hover { background: var(--vp-c-bg-soft, #f0f0f0); }
 .mermaid-dialog-body {
-  flex: 1; overflow: auto; padding: 24px; display: flex; justify-content: center;
+  flex: 1; overflow: auto; padding: 16px; display: flex; justify-content: center; align-items: flex-start;
 }
-.mermaid-dialog-content { display: flex; justify-content: center; }
+.mermaid-dialog-content { display: flex; justify-content: center; width: 100%; }
+.mermaid-dialog-content svg { height: 80vh; width: auto; max-width: 100%; }
+
+/* 滚动条：默认淡出，悬浮显示 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 3px;
+  transition: background 0.3s;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* 侧边栏和主内容区的滚动条默认隐藏，悬浮显示 */
+.VPSidebar .VPSidebarItemLevel0 > .item > .indicator,
+.VPSidebar > nav,
+.VPDoc,
+.VPDocOutlineMenu,
+.VPContent {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.VPSidebar > nav:hover,
+.VPDoc:hover,
+.VPDocOutlineMenu:hover,
+.VPContent:hover {
+  scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+}
+
+/* WebKit 悬浮显示滚动条 */
+.VPSidebar > nav,
+.VPDoc,
+.VPDocOutlineMenu,
+.VPContent {
+  scrollbar-width: thin;
+}
+.VPSidebar > nav::-webkit-scrollbar-thumb,
+.VPDoc::-webkit-scrollbar-thumb,
+.VPDocOutlineMenu::-webkit-scrollbar-thumb,
+.VPContent::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+.VPSidebar > nav:hover::-webkit-scrollbar-thumb,
+.VPDoc:hover::-webkit-scrollbar-thumb,
+.VPDocOutlineMenu:hover::-webkit-scrollbar-thumb,
+.VPContent:hover::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+}

@@ -8,7 +8,19 @@ async function loadMermaid() {
   if (mermaidApi) return mermaidApi
   const mod = await import('mermaid')
   mermaidApi = mod.default || mod
-  mermaidApi.initialize({ startOnLoad: false, theme: 'default' })
+  mermaidApi.initialize({
+    startOnLoad: false,
+    securityLevel: 'loose',
+    theme: 'default',
+    flowchart: {
+      useMaxWidth: false,
+      htmlLabels: true,
+      nodeSpacing: 30,
+      rankSpacing: 40,
+    },
+    fontFamily: 'Arial, sans-serif',
+    themeVariables: { fontSize: '18px' }
+  })
   return mermaidApi
 }
 
@@ -28,33 +40,6 @@ async function renderMermaid() {
       const wrapper = document.createElement('div')
       wrapper.className = 'mermaid-wrapper'
 
-      // 工具栏
-      const toolbar = document.createElement('div')
-      toolbar.className = 'mermaid-toolbar'
-
-      let scale = 1.2
-
-      const label = document.createElement('span')
-      label.className = 'mermaid-scale-label'
-      label.textContent = '120%'
-
-      const btnOut = document.createElement('button')
-      btnOut.className = 'mermaid-toolbar-btn'
-      btnOut.textContent = '−'
-      btnOut.title = '缩小'
-
-      const btnIn = document.createElement('button')
-      btnIn.className = 'mermaid-toolbar-btn'
-      btnIn.textContent = '+'
-      btnIn.title = '放大'
-
-      const btnPop = document.createElement('button')
-      btnPop.className = 'mermaid-toolbar-btn'
-      btnPop.textContent = '⛶'
-      btnPop.title = '弹出查看'
-
-      toolbar.append(btnOut, label, btnIn, btnPop)
-
       // 图表容器
       const chart = document.createElement('div')
       chart.className = 'mermaid-chart'
@@ -64,21 +49,25 @@ async function renderMermaid() {
       mermaidDiv.textContent = code
       chart.appendChild(mermaidDiv)
 
-      function applyZoom() {
-        chart.style.zoom = String(scale)
-        label.textContent = `${Math.round(scale * 100)}%`
-      }
+      // 点击图表触发弹窗
+      chart.style.cursor = 'pointer'
+      chart.onclick = () => openMermaidDialog(code)
 
-      btnOut.onclick = () => { scale = Math.max(0.25, scale - 0.1); applyZoom() }
-      btnIn.onclick = () => { scale = Math.min(1.5, scale + 0.1); applyZoom() }
-      btnPop.onclick = () => openMermaidDialog(code)
-
-      wrapper.append(toolbar, chart)
+      wrapper.append(chart)
       el.replaceWith(wrapper)
+
+      // 页面图表无需缩放，宽度已由 CSS 控制
     })
 
     const nodes = document.querySelectorAll('.mermaid:not([data-processed])')
     if (nodes.length) await mermaid.run({ nodes: Array.from(nodes) })
+
+    // 页面图表：宽度自适应内容区域，不超出
+    document.querySelectorAll('.mermaid-chart svg').forEach((svg) => {
+      svg.style.width = '100%'
+      svg.style.maxWidth = '100%'
+      svg.style.height = 'auto'
+    })
   } catch (e) {
     console.error('[mermaid]', e)
   } finally {
