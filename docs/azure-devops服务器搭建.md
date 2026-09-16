@@ -74,11 +74,11 @@ https://learn.microsoft.com/zh-cn/azure/devops/server/download/azuredevopsserver
 
 注意，访问链接的时候会提醒我们要进行 Windows 认证登录，**当前 VM 的本地管理员账号也就是 Azure DevOps Server 的管理员账号**
 
-![](./assets/media/azure-devops-verify-access-12.jpg)
+![](./assets/media/azure-devops-verify-access-12.png)
 
 认证成功后，我们就看到这样的画面
 
-![](./assets/media/azure-devops-verify-access-13.jpg)
+![](./assets/media/azure-devops-verify-access-13.png)
 
 Bingo，成功，撒花🎉🎉🎉🎉🎉🎉
 

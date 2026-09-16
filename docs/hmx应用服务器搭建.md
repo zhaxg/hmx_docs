@@ -40,7 +40,7 @@
 
 实际上我们执行：Hmx.Service.Startup.exe 我们的服务就正常运行了
 
-![](./assets/media/hmx-app-server-9.jpg)
+![](./assets/media/quickstart-start-backend-2.png)
 
 但是，我们的程序需要采取windows 服务的模式运行，才能更优秀！
 

@@ -28,6 +28,7 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       { text: '文档', link: '/关于' },
+      { text: '更新日志', link: '/更新日志' },
     ],
 
     sidebar: [
@@ -234,6 +235,44 @@ export default defineConfig({
                   {
                         "text": "移动端开发",
                         "link": "/移动端开发"
+                  },
+                  {
+                        "text": "系统管理",
+                        "collapsed": false,
+                        "items": [
+                              {
+                                    "text": "部门管理",
+                                    "link": "/部门管理"
+                              },
+                              {
+                                    "text": "用户管理",
+                                    "link": "/用户管理"
+                              },
+                              {
+                                    "text": "角色管理",
+                                    "link": "/角色管理"
+                              },
+                              {
+                                    "text": "资源管理",
+                                    "link": "/资源管理"
+                              },
+                              {
+                                    "text": "键值对维护",
+                                    "link": "/键值对维护"
+                              },
+                              {
+                                    "text": "系统配置",
+                                    "link": "/系统配置"
+                              },
+                              {
+                                    "text": "低代码管理",
+                                    "link": "/低代码管理"
+                              },
+                              {
+                                    "text": "服务日志查询",
+                                    "link": "/服务日志查询"
+                              }
+                        ]
                   },
                   {
                         "text": "模块化",

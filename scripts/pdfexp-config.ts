@@ -54,7 +54,7 @@ function findBrowser(): string {
 }
 
 const sidebar = (vitepressConfig as { themeConfig?: { sidebar?: SidebarItem[] } }).themeConfig?.sidebar
-// 页面顺序与网站侧边栏一致；sidebar 里没有的页面（如 changelog）排在最后
+// 页面顺序与网站侧边栏一致；sidebar 里没有的页面排在最后
 const routeOrder = ['/index.html', ...(sidebar ? collectLinks(sidebar).map(toRoute) : [])]
 
 export default defineUserConfig({
